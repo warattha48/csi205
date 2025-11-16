@@ -23,7 +23,7 @@ function App() {
         </div>
       </div>
       <div className="row mt-3">
-        <div className="col-12 d-flex justify-content-center">
+        <div className="col-11 d-flex justify-content-center">
           <Temperature />
         </div>
       </div>
