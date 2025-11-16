@@ -1,0 +1,163 @@
+/* --- 1. Global / Base Styles --- */
+/* แก้ไข: ลบ height: 100vh ออกจาก html, body, #root เพื่อให้เนื้อหาสามารถยาวเกิน viewport และ scroll ได้ */
+html {
+    /* กำหนดให้ html มีความสูงขั้นต่ำเต็มหน้าจอ และสามารถขยายตามเนื้อหาได้ */
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body, #root {
+    /* กำหนด min-height: 100vh เพื่อให้พื้นหลังครอบคลุมเต็มหน้าจอแม้เนื้อหาจะสั้น */
+    min-height: 100vh;
+    margin: 0;
+    /* ตัวเลือก: สามารถเพิ่ม padding-bottom เพื่อให้มีระยะห่างด้านล่างสำหรับ scroll ได้มากขึ้น */
+    padding: 0;
+}
+
+/* ตั้งค่าพื้นหลังของหน้าจอทั้งหมดให้ดูละมุนและมีมิติ */
+body {
+    background: linear-gradient(135deg, #f0f2f5 0%, #e0e6ed 100%); /* Gradient อ่อนๆ */
+    /* แก้ไข: ลบ display: flex, justify-content, align-items ออก เพื่อให้ body กลับไปใช้การจัดเรียงแบบเอกสารปกติ (Scrollable Document Flow) */
+    /* แก้ไข: ลบ overflow: hidden ออก เพื่อให้ Scrollbar ทำงานได้เมื่อเนื้อหายาวเกินหน้าจอ */
+}
+
+
+/* --- 2. Login Container (Form หลัก) --- */
+.login-container {
+    background: #ffffff; /* พื้นหลังสีขาวสะอาด */
+    padding: 50px 40px; /* เพิ่ม padding ให้ดูกว้างขวางและสบายตา */
+    border-radius: 20px; /* โค้งมนอย่างนุ่มนวล */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1); /* เงาที่ดูมีมิติแต่ไม่เข้มเกินไป */
+    width: 100%;
+    max-width: 420px; /* จำกัดความกว้างให้ดูไม่ใหญ่เกินไป */
+    box-sizing: border-box; /* สำคัญ: เพื่อให้ padding ไม่เพิ่มความกว้างเกิน max-width */
+    border: 1px solid rgba(220, 227, 235, 0.7); /* เส้นขอบบางๆ สีอ่อน */
+    transition: all 0.4s ease-in-out; /* เพิ่ม transition ให้ดูเคลื่อนไหวอย่างละมุน */
+    text-align: center; /* จัดข้อความภายในให้อยู่กึ่งกลาง */
+    position: relative; /* สำหรับ overlay effect */
+    overflow: hidden; /* ซ่อนส่วนเกินของ overlay */
+    /* หมายเหตุ: สำหรับหน้า Login ที่คุณต้องการให้จัดกึ่งกลาง อาจต้องห่อด้วย Div ที่ใช้ Flexbox ใน App.js แทนการใช้ Flexbox บน body */
+    margin: 50px auto; /* เพิ่ม margin บนล่าง และจัดกึ่งกลางตัวเอง (ถ้าไม่ได้ใช้ flex บน body) */
+}
+
+/* --- 3. Form Control (Input Fields) --- */
+/* ใช้ class ของ Bootstrap โดยตรง */
+.form-control {
+    height: 55px; /* เพิ่มความสูงให้ Input ดูดีขึ้น */
+    border-radius: 10px; /* โค้งมนมากขึ้น */
+    border: 1px solid #dce4ee; /* สีขอบที่อ่อนและดูสะอาด */
+    padding: 0 20px; /* เพิ่ม padding ด้านซ้ายขวา */
+    font-size: 1.05rem; /* ขนาดตัวอักษรที่อ่านง่าย */
+    color: #343a40; /* สีข้อความเข้ม */
+    background-color: #fcfdfe; /* พื้นหลัง input สีขาวนวล */
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    margin-bottom: 20px; /* เพิ่มระยะห่างด้านล่าง */
+}
+
+.form-control:focus {
+    border-color: #6a82fb; /* สีขอบเมื่อ focus ให้เข้ากับปุ่ม */
+    box-shadow: 0 0 0 0.2rem rgba(106, 130, 251, 0.2); /* เงาอ่อนๆ เมื่อ focus */
+    background-color: #ffffff; /* พื้นหลังขาวเมื่อ focus */
+}
+
+.form-control::placeholder {
+    color: #aebacd; /* สี placeholder ที่ดูละมุน */
+    opacity: 1; /* ทำให้ placeholder ไม่จางเกินไป */
+}
+
+/* --- 4. Form Label --- */
+.form-label {
+    font-weight: 600; /* น้ำหนักตัวอักษรปานกลางถึงหนา */
+    color: #5a6b82; /* สีข้อความ Label ที่ดูนุ่มนวล */
+    margin-bottom: 10px; /* เพิ่มระยะห่างด้านล่าง */
+    display: block; /* ทำให้ Label อยู่คนละบรรทัดกับ Control */
+    text-align: left; /* จัดชิดซ้าย */
+    font-size: 0.95rem; /* ขนาดตัวอักษรที่อ่านง่าย */
+    padding-left: 5px; /* เพิ่มระยะห่างจากขอบเล็กน้อย */
+}
+
+/* --- 5. Login Button (ปุ่ม Login) --- */
+.login-submit-button { 
+    width: 100%;
+    margin-top: 30px; /* ระยะห่างจาก Input */
+    padding: 15px 12px; /* เพิ่ม padding ให้ปุ่มใหญ่และกดง่าย */
+    background: linear-gradient(90deg, #6a82fb 0%, #3058f3 100%); /* Gradient สีฟ้าสดใส */
+    color: white; /* ตัวอักษรสีขาว */
+    border: none; /* ไม่มีขอบ */
+    border-radius: 12px; /* โค้งมนสวยงาม */
+    font-weight: 600; /* น้ำหนักตัวอักษร */
+    cursor: pointer; /* แสดงว่ากดได้ */
+    box-shadow: 0 12px 30px rgba(48, 88, 243, 0.35); /* เงาที่มีสี Gradient และดูมีมิติ */
+    font-size: 1.15rem; /* ขนาดตัวอักษร */
+    letter-spacing: 0.5px; /* ระยะห่างตัวอักษรเล็กน้อย */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transition ที่นุ่มนวล */
+    outline: none; /* ลบเส้นขอบเมื่อ focus */
+    text-transform: uppercase; /* ตัวอักษรใหญ่ทั้งหมด */
+}
+
+.login-submit-button:hover {
+    transform: translateY(-3px); /* ยกปุ่มขึ้นเล็กน้อยเมื่อ hover */
+    box-shadow: 0 18px 40px rgba(48, 88, 243, 0.45); /* เงาเข้มขึ้นเล็กน้อย */
+}
+
+.login-submit-button:active {
+    transform: translateY(-1px); /* ปุ่มยุบลงเล็กน้อยเมื่อกด */
+    box-shadow: 0 8px 20px rgba(48, 88, 243, 0.25); /* เงาบางลงเมื่อกด */
+}
+
+/* --- Optional: Add some decorative background elements (Modern / Smooth) --- */
+/* เพื่อเพิ่มความน่าสนใจให้กับพื้นหลัง */
+body::before,
+body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%; /* ทำให้เป็นวงกลม */
+    background: rgba(255, 255, 255, 0.2); /* วงกลมสีขาวโปร่งแสง */
+    filter: blur(50px); /* เบลอให้ดูละมุน */
+    z-index: -1; /* อยู่ด้านหลังเนื้อหา */
+}
+
+body::before {
+    width: 200px;
+    height: 200px;
+    top: 10%;
+    left: 15%;
+    animation: float1 10s ease-in-out infinite alternate; /* เพิ่ม animation */
+}
+
+body::after {
+    width: 250px;
+    height: 250px;
+    bottom: 10%;
+    right: 15%;
+    animation: float2 12s ease-in-out infinite alternate; /* เพิ่ม animation */
+}
+
+@keyframes float1 {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(20px, 30px); }
+}
+
+@keyframes float2 {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-30px, -20px); }
+}
+
+/* --- Responsive Adjustments (ถ้าต้องการ) --- */
+@media (max-width: 576px) {
+    .login-container {
+        padding: 30px 20px;
+        border-radius: 15px;
+        margin: 20px auto; /* แก้ไข margin ให้จัดกึ่งกลางแนวนอนได้ */
+    }
+    .form-control {
+        height: 48px;
+        font-size: 0.95rem;
+    }
+    .login-submit-button {
+        font-size: 1rem;
+        padding: 12px;
+    }
+}

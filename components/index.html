@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- แนะนำให้เปลี่ยน href เป็น ./vite.svg ถ้าใช้ base: './' -->
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React Components</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <style>
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 25px;
+  font-weight: 500;
+  margin-right: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Instagram style */
+.instagram-link {
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+}
+.instagram-link:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(221, 42, 123, 0.5);
+}
+
+/* Facebook style */
+.facebook-link {
+  background: #1877f2;
+}
+.facebook-link:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.5);
+}
+
+.social-link i {
+  font-size: 1.2rem;
+}
+</style>
+
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>
+
+
